@@ -112,9 +112,7 @@ No es necesario subir el entorno virtual: Streamlit instala las dependencias ind
 - **HTML y CSS**: diseño visual, tarjetas de resultados y animaciones.
 - **Base64**: integración de los recursos gráficos en la interfaz.
 
-## Privacidad y funcionamiento del sorteo
-
-Los nombres de los participantes son datos personales. No publiques archivos con datos reales en un repositorio público ni permitas su visualización sin la autorización correspondiente. Para cargar automáticamente el JSON en el despliegue actual, el archivo debe estar disponible en el servidor; utiliza datos ficticios si la aplicación es pública o restringe el acceso al repositorio y a la aplicación cuando utilices datos reales.
+## Funcionamiento del sorteo
 
 El sorteo se realiza de forma independiente en cada sesión. Los resultados no se comparten entre usuarios ni se almacenan permanentemente. La aplicación no incorpora un mecanismo de autenticación propio para restringir quién puede realizar el sorteo.
 
