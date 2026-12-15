@@ -17,11 +17,6 @@ __pycache__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Datos privados
-resources/participantes.json
-resources/participantes.csv
-resources/participantes.xlsx
-
 # Editores
 .vscode/
 .idea/
