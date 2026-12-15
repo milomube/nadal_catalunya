@@ -43,8 +43,26 @@ bg_b64 = file_to_base64(BG_IMG)
 # CARGAR PARTICIPANTES
 # -------------------------------
 
-with open(PARTICIPANTES, "r", encoding="utf-8-sig") as f:
-    grupos = json.load(f)
+grupos = {}
+
+if PARTICIPANTES.exists():
+    try:
+        contenido = PARTICIPANTES.read_text(
+            encoding="utf-8-sig"
+        ).strip()
+
+        if contenido:
+            grupos = json.loads(contenido)
+
+            if not isinstance(grupos, dict):
+                grupos = {}
+                st.error("El formato del archivo JSON no es válido.")
+
+    except json.JSONDecodeError:
+        st.error("El archivo de participantes contiene un JSON incorrecto.")
+
+    except OSError:
+        st.error("No se ha podido leer el archivo de participantes.")
 
 
 # -------------------------------
@@ -287,6 +305,13 @@ st.markdown(f"""
 # -------------------------------
 # GRUPOS PARTICIPANTES
 # -------------------------------
+
+if not grupos:
+
+    st.info("🎄 Estamos esperando la llegada de los grupos participantes. "
+            "¡El sorteo comenzará muy pronto!")
+
+    st.stop()
 
 st.subheader("👥 Grupos Participantes")
 
